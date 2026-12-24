@@ -16,6 +16,7 @@ SpatialBioAI is a full-stack scientific research platform combining an interacti
 - [Frontend Workspace Features](#frontend-workspace-features)
 - [Getting Started (Windows 11 / Local Setup)](#getting-started-windows-11--local-setup)
 - [Environment Configuration](#environment-configuration)
+- [Deploying Backend on Render](#deploying-backend-on-render)
 - [Running Tests & Builds](#running-tests--builds)
 - [Troubleshooting](#troubleshooting)
 
@@ -222,6 +223,27 @@ Key variables in `backend/.env.example`:
 
 ### Frontend (`frontend/.env`)
 - `VITE_API_BASE_URL` — Defaults to `http://127.0.0.1:8000/api/v1`
+
+---
+
+## Deploying Backend on Render
+
+A [`render.yaml`](./render.yaml) Blueprint is included at the repository root.
+
+### Option A: Blueprint Deploy (Recommended)
+1. Push your repository to GitHub (already configured).
+2. In the [Render Dashboard](https://dashboard.render.com/), click **New + → Blueprint** and select `pandeeswaran-08/RS-AI`.
+3. Render automatically reads `render.yaml` (`rootDir: backend`, Python `3.11.11`, health check `/api/v1/health`, auto-generated `SECRET_KEY`).
+4. Set `CORS_ORIGINS` to include your deployed frontend URL (comma-separated, no `*`), and optionally set `ENABLE_LLM=true` + `GEMINI_API_KEY`.
+
+### Option B: Manual Web Service
+- **Root Directory:** `backend`
+- **Runtime:** `Python 3` (`PYTHON_VERSION=3.11.11`)
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- **Health Check Path:** `/api/v1/health`
+
+> **Note on SQLite on Render Free Tier:** Render's free tier uses ephemeral disk storage, so `./data/spatialbioai.db` and `./uploads` reset on redeploy/spin-down. For persistent storage, attach a Render Disk (paid tier) and point `DATABASE_URL` and `UPLOAD_DIR` to the mounted disk path.
 
 ---
 
