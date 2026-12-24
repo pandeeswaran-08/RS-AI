@@ -846,7 +846,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     });
   } catch {
     throw new ApiClientError(
-      'Unable to reach workspace service. Check that the local service is running.',
+      'Unable to reach workspace service. Please verify the backend is online (free-tier Render instances may take ~30s to wake up).',
       0,
       'NETWORK_ERROR',
     );
