@@ -17,6 +17,7 @@ SpatialBioAI is a full-stack scientific research platform combining an interacti
 - [Getting Started (Windows 11 / Local Setup)](#getting-started-windows-11--local-setup)
 - [Environment Configuration](#environment-configuration)
 - [Deploying Backend on Render](#deploying-backend-on-render)
+- [Deploying Frontend on Vercel](#deploying-frontend-on-vercel)
 - [Running Tests & Builds](#running-tests--builds)
 - [Troubleshooting](#troubleshooting)
 
@@ -244,6 +245,16 @@ A [`render.yaml`](./render.yaml) Blueprint is included at the repository root.
 - **Health Check Path:** `/api/v1/health`
 
 > **Note on SQLite on Render Free Tier:** Render's free tier uses ephemeral disk storage, so `./data/spatialbioai.db` and `./uploads` reset on redeploy/spin-down. For persistent storage, attach a Render Disk (paid tier) and point `DATABASE_URL` and `UPLOAD_DIR` to the mounted disk path.
+
+---
+
+## Deploying Frontend on Vercel
+
+1. In [Vercel](https://vercel.com/), click **Add New… → Project** and import `pandeeswaran-08/RS-AI`.
+2. Set **Root Directory** to `frontend`.
+3. Keep the detected **Vite** framework preset (`npm run build`, output directory `dist`).
+4. `frontend/vercel.json` handles SPA client-side routing rewrites, and `frontend/.env.production` points `VITE_API_BASE_URL` to `https://rs-ai-g4cx.onrender.com/api/v1`.
+5. Click **Deploy**. (If you use a custom domain on Vercel, add that domain to `CORS_ORIGINS` in your Render backend environment settings.)
 
 ---
 
