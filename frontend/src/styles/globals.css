@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-navy-950: #08131D;
+  --color-navy-900: #0E1F2F;
+  --color-navy-800: #162B3F;
+  --color-navy-700: #1F3952;
+  --color-steel-600: #33638F;
+  --color-steel-500: #4F7EAC;
+  --color-steel-100: #EBF2F8;
+
+  --color-teal-700: #0F766E;
+  --color-teal-600: #0D9488;
+  --color-teal-500: #14B8A6;
+  --color-teal-400: #2DD4BF;
+  --color-teal-100: #CCFBF1;
+  --color-teal-50: #EDF6F7;
+
+  --color-canvas: #F6F8FB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F5F9;
+  --color-border-subtle: #E6ECF2;
+  --color-border-strong: #CBD5E1;
+
+  --color-ink-primary: #0E1F2F;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+
+  --color-success-600: #059669;
+  --color-success-500: #10B981;
+  --color-success-50: #ECFDF5;
+
+  --color-warning-600: #D97706;
+  --color-warning-500: #F59E0B;
+  --color-warning-50: #FFFBEB;
+
+  --color-error-600: #DC2626;
+  --color-error-500: #EF4444;
+  --color-error-50: #FEF2F2;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--color-canvas);
+    color: var(--color-ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, button, input, select, textarea, table, th, td, .font-display {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * {
+    border-color: var(--color-border-subtle);
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid rgba(13, 148, 136, 0.4);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes insightBarGrow {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes insightShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes reasoningShimmer {
+  0% {
+    background-position: 200% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+@keyframes reasoningCascadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(65%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+@keyframes reasoningSwapIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reasoning-shimmer-text {
+  background-image: linear-gradient(
+    90deg,
+    #64748B 0%,
+    #64748B 35%,
+    #0E1F2F 50%,
+    #0D9488 58%,
+    #64748B 72%,
+    #64748B 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation-name: reasoningShimmer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.reasoning-cascade-char {
+  animation-name: reasoningCascadeIn, reasoningShimmer;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1), linear;
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: both, none;
+  will-change: opacity, transform, background-position;
+}
+
+.reasoning-swap-text {
+  animation-name: reasoningSwapIn, reasoningShimmer;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1), linear;
+  animation-iteration-count: 1, infinite;
+  animation-fill-mode: both, none;
+  will-change: opacity, transform, background-position;
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: flowDash 0.9s linear infinite;
+}
+
+.animate-insight-in {
+  animation: fadeSlideUp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: insightBarGrow 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.insight-shimmer-bar {
+  background: linear-gradient(
+    90deg,
+    #0E1F2F 0%,
+    #0D9488 30%,
+    #2DD4BF 50%,
+    #33638F 75%,
+    #0E1F2F 100%
+  );
+  background-size: 200% 100%;
+  animation: insightShimmer 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-insight-in,
+  .animate-bar-grow,
+  .insight-shimmer-bar,
+  .animate-subtle-pulse,
+  .animate-flow-dash,
+  .reasoning-shimmer-text,
+  .reasoning-cascade-char,
+  .reasoning-swap-text {
+    animation: none !important;
+  }
+  .reasoning-shimmer-text {
+    color: #475569;
+    background-image: none;
+  }
+}
+
+.animate-page-in {
+  animation: fadeSlideUp 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 180ms ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-right {
+  animation: slideInRight 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-left {
+  animation: slideInLeft 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-subtle-pulse {
+  animation: subtlePulse 2s ease-in-out infinite;
+}
+
+.bio-card {
+  background-color: #ffffff;
+  border: 1px solid #e6ecf2;
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 3px rgba(14, 31, 47, 0.03);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.bio-card-interactive:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 18px rgba(14, 31, 47, 0.06);
+  transform: translateY(-1px);
+}
+
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 80ms; }
+.stagger-3 { animation-delay: 120ms; }
+.stagger-4 { animation-delay: 160ms; }
+.stagger-5 { animation-delay: 200ms; }
+.stagger-6 { animation-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.js-plotly-plot .plotly .modebar {
+  right: 8px !important;
+  top: 6px !important;
+}
+.js-plotly-plot .plotly .modebar-group {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid #e6ecf2;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #0e1f2f !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-main {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-report-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .print-report-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

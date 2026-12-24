@@ -1,0 +1,28 @@
+# Core API & Server (lightweight, CPU-only, Python 3.11 compatible)
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.30.0,<1.0.0
+python-multipart>=0.0.12,<1.0.0
+
+# Validation & Settings
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.5.0,<3.0.0
+email-validator>=2.2.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+
+# Database & ORM (SQLAlchemy 2.0.x stable for Windows 11 compatibility)
+sqlalchemy>=2.0.35,<2.1.0
+
+# Multi-Agent RAG & External Literature HTTP Client
+langgraph>=0.2.0,<1.1.0
+httpx>=0.27.0,<1.0.0
+
+# Security Foundation (JWT & Password Hashing)
+PyJWT>=2.9.0,<3.0.0
+bcrypt>=4.2.0,<5.0.0
+
+# Testing
+pytest>=8.3.0,<9.0.0
+
+# Optional Semantic Embeddings & Local LLM (not required for core retrieval):
+# sentence-transformers>=3.0.0
+# Local Ollama runs separately as a local service if ENABLE_LLM=true

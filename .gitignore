@@ -1,0 +1,33 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Python / Backend
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Local Database & Uploaded Files
+backend/data/
+backend/uploads/
+*.db
+*.db-wal
+*.db-shm
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
